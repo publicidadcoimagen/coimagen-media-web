@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLang } from "@/context/LanguageContext";
 import { useCountry } from "@/context/CountryContext";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { siteConfig } from "@/config/site";
 import { PACKAGES } from "@/lib/packages";
 import { convertUsdToMxn, getUsdToMxnRate, FALLBACK_USD_TO_MXN_RATE } from "@/lib/pricing";
 
@@ -25,6 +26,9 @@ export function PricingSection() {
   const isMx = country === "mx";
   const currencyCode = isMx ? "MXN" : "USD";
   const marketLabel = isMx ? "🇲🇽 Precios en México (MXN)" : "🇺🇸 USA Pricing (USD)";
+  const scopeNote = lang === "es"
+    ? "Cada paquete cubre una marca. La gestión de anuncios se cotiza aparte y pagas la pauta directamente a la plataforma."
+    : "Each package covers one brand. Ad management is quoted separately, and you pay the platform directly for ad spend.";
   const visiblePackages = PACKAGES.filter((pkg) => pkg.visible);
 
   const formatPrice = (usd: number) => {
@@ -99,14 +103,25 @@ export function PricingSection() {
                       : "border border-white/10 text-white hover:border-[var(--c-cyan)]/30 hover:text-[var(--c-cyan)]"
                   }`}
                 >
-                  {p.cta}
+                  {lang === "es" ? "Solicitar diagnóstico" : "Request an assessment"}
+                </a>
+                <a
+                  href={`${siteConfig.whatsapp.url}?text=${encodeURIComponent(
+                    lang === "es"
+                      ? `Hola, me interesa el paquete ${pkg.internalName}.`
+                      : `Hi, I’m interested in the ${pkg.internalName} package.`
+                  )}`}
+                  className="mt-3 block rounded-lg px-2 py-2 text-center text-sm text-[var(--c-cyan)] hover:underline focus-visible:outline focus-visible:outline-2"
+                >
+                  {lang === "es" ? "Consultar por WhatsApp" : "Ask on WhatsApp"}
                 </a>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-[var(--c-muted2)] text-xs mt-8">{p.note}</p>
+        <p className="mt-8 text-center text-sm text-[var(--c-muted)]">{scopeNote}</p>
+        <p className="mt-2 text-center text-xs text-[var(--c-muted2)]">{p.note}</p>
       </div>
     </section>
   );
