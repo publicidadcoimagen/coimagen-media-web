@@ -28,8 +28,8 @@ export const PACKAGES: ServicePackage[] = [
       en: "Web presence and content for one social network",
     },
     features: {
-      es: ["Landing profesional", "Hosting incluido", "WhatsApp", "Formulario de contacto", "SEO y AEO iniciales: títulos, descripciones y preguntas frecuentes", "15 publicaciones al mes en una red social", "4 reels adicionales al mes", "Actualizaciones básicas"],
-      en: ["Professional landing page", "Hosting included", "WhatsApp / contact form", "Initial SEO and AEO: titles, descriptions, and FAQs", "15 posts per month on one social network", "4 additional reels per month", "Basic updates"],
+      es: ["Landing profesional", "Hosting incluido", "WhatsApp", "Formulario de contacto", "SEO y AEO iniciales: títulos, descripciones y preguntas frecuentes", "15 publicaciones al mes en una red, con calendario mensual", "4 reels adicionales al mes", "Actualizaciones básicas"],
+      en: ["Professional landing page", "Hosting included", "WhatsApp / contact form", "Initial SEO and AEO: titles, descriptions, and FAQs", "15 posts per month on one network, with a monthly calendar", "4 additional reels per month", "Basic updates"],
     },
     setupUSD: 199,
     monthlyUSD: 197,
@@ -46,8 +46,8 @@ export const PACKAGES: ServicePackage[] = [
       en: "Local SEO, Google Business Profile, and content for two social networks",
     },
     features: {
-      es: ["Landing, hosting y contacto de Starter", "Perfil de Negocio de Google y SEO local", "Blog con SEO y AEO", "Optimización de conversiones", "30 publicaciones al mes: 15 por red", "8 reels adicionales al mes en total"],
-      en: ["Starter landing page, hosting, and contact options", "Google Business Profile and local SEO", "Blog with SEO and AEO", "Conversion optimization", "30 posts per month: 15 per network", "8 additional reels per month in total"],
+      es: ["Landing, hosting y contacto de Starter", "Perfil de Negocio de Google y SEO local", "Blog con SEO y AEO", "Optimización de conversiones", "Calendario mensual y 30 publicaciones: 15 por red, con adaptación entre canales", "8 reels adicionales al mes en total"],
+      en: ["Starter landing page, hosting, and contact options", "Google Business Profile and local SEO", "Blog with SEO and AEO", "Conversion optimization", "Monthly calendar and 30 posts: 15 per network, with content adapted across channels", "8 additional reels per month in total"],
     },
     setupUSD: 299,
     monthlyUSD: 297,
