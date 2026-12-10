@@ -25,7 +25,9 @@ export function PricingSection() {
 
   const isMx = country === "mx";
   const currencyCode = isMx ? "MXN" : "USD";
-  const marketLabel = isMx ? "🇲🇽 Precios en México (MXN)" : "🇺🇸 USA Pricing (USD)";
+  const marketLabel = isMx
+    ? (lang === "es" ? "Precios en México (MXN)" : "Mexico pricing (MXN)")
+    : (lang === "es" ? "Precios en Estados Unidos (USD)" : "U.S. pricing (USD)");
   const scopeNote = lang === "es"
     ? "Cada paquete cubre una marca. La gestión de anuncios se cotiza aparte y pagas la pauta directamente a la plataforma."
     : "Each package covers one brand. Ad management is quoted separately, and you pay the platform directly for ad spend.";
@@ -39,7 +41,7 @@ export function PricingSection() {
   return (
     <section className="py-24 bg-[#06060f]" id="precios">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <SectionTitle tag="Pricing" title={p.title} subtitle={p.subtitle} accent="purple" />
+        <SectionTitle tag={lang === "es" ? "Precios" : "Pricing"} title={p.title} subtitle={p.subtitle} accent="purple" />
 
         {/* Market indicator (read-only, no toggle) */}
         <div className="flex justify-center mb-12">
